@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Welcome Promo | Spin & Claim</title>
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: radial-gradient(circle, #1a1f29 0%, #0f131a 100%);
+            padding: 35px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 35px rgba(255, 0, 85, 0.4);
+            border: 2px solid #ff0055;
+            box-sizing: border-box;
+        }
+        .badge {
+            background-color: #00ffcc;
+            color: #000000;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 10px;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin: 5px 0 10px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .subheadline { 
+            color: #ffcc00; 
+            font-size: 15px; 
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            margin-bottom: 5px;
+        }
+        .instruction {
+            color: #a0aec0;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+        .wheel-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+        }
+        .pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 35px;
+            background: #ffcc00;
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            z-index: 10;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.5));
+        }
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.3), inset 0 0 20px #000;
+            border: 8px solid #1a1f29;
+            transition: transform 5s cubic-bezier(0.1, 0.8, 0.1, 1);
+        }
+        .center-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle, #ffe600 0%, #ff9900 100%);
+            border-radius: 50%;
+            z-index: 5;
+            box-shadow: 0 0 15px #ff9900;
+            border: 3px solid #1a1f29;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            color: #000;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .popup-content {
+            background: #151a24;
+            padding: 35px 25px;
+            border-radius: 15px;
+            max-width: 360px;
+            width: 90%;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .popup h2 {
+            color: #00ffcc;
+            margin-top: 0;
+            font-size: 26px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+        }
+        .prize-box {
+            background: rgba(0,0,0,0.4);
+            border: 2px dashed #ffcc00;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffcc00;
+            margin: 20px 0;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+        .claim-btn {
+            display: inline-block;
+            background: linear-gradient(180deg, #ffe600 0%, #ff9900 100%);
+            color: #000000;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: pulse 1.5s infinite;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 5px 25px rgba(255, 153, 0, 0.7); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4); }
+        }
+        .terms {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="badge">100% Verified Offer</div>
+        <h1>🎰 New Player Welcome 🎰</h1>
+        <div class="subheadline">UP TO $1,000 MATCH BONUS</div>
+        <div class="instruction">Spin the wheel below to verify your location and unlock your guaranteed sign-up reward.</div>
+        
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <div class="center-pin" id="spin-trigger">SPIN</div>
+            <canvas id="wheel" width="304" height="304"></canvas>
+        </div>
+        
+        <div class="terms">18+ | T&C Apply | Please Play Responsibly</div>
+    </div>
+
+    <div class="popup" id="prize-popup">
+        <div class="popup-content">
+            <h2>🎉 PROMO UNLOCKED 🎉</h2>
+            <p style="color: #fff; margin-bottom: 10px; font-size: 14px;">Your verified new-player bonus is ready:</p>
+            <div class="prize-box">100% BONUS UP TO $500</div>
+            <p style="font-size: 12px; color: #a0aec0; margin-bottom: 25px; line-height: 1.4;">Register a free account on the next page to claim and activate this bonus instantly.</p>
+            <a href="https://playbro.com" class="claim-btn">
+                Claim Reward & Play Now 🚀
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('wheel');
+        const ctx = canvas.getContext('2d');
+        const spinTrigger = document.getElementById('spin-trigger');
+        const popup = document.getElementById('prize-popup');
+        
+        const sectors = [
+            { color: '#1a1f2c', text: '25 FREE SPINS' },
+            { color: '#ff0055', text: '100% UP TO $500' }, 
+            { color: '#1a1f2c', text: '50 FREE SPINS' },
+            { color: '#ff0055', text: '10% CASHBACK' },
+            { color: '#1a1f2c', text: 'TRY AGAIN' },
+            { color: '#ff0055', text: '$20 FREE BET' },
+            { color: '#1a1f2c', text: '100% UP TO $200' },
+            { color: '#ff0055', text: '5 FREE SPINS' }
+        ];
+        
+        const numSectors = sectors.length;
+        const arc = 2 * Math.PI / numSectors;
+        
+        function drawWheel() {
+            ctx.clearRect(0,0,304,304);
+            for (let i = 0; i < numSectors; i++) {
+                let angle = i * arc;
+                ctx.fillStyle = sectors[i].color;
+                ctx.beginPath();
+                ctx.arc(152, 152, 152, angle, angle + arc, false);
+                ctx.lineTo(152, 152);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#ffcc00';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                ctx.save();
+                ctx.fillStyle = '#ffffff';
+                if(i === 1) ctx.fillStyle = '#ffcc00'; 
+                ctx.font = 'bold 11px Arial';
+                ctx.translate(152, 152);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillText(sectors[i].text, 140, 5);
+                ctx.restore();
+            }
+        }
+        
+        drawWheel();
+        
+        let hasSpun = false;
+        
+        spinTrigger.addEventListener('click', () => {
+            if (hasSpun) return;
+            hasSpun = true;
+            spinTrigger.style.cursor = 'default';
+            spinTrigger.innerText = '...';
+            
+            const targetSectorIndex = 1;
+            const sectorDegrees = 360 / numSectors;
+            
+            const targetAngle = 270 - (targetSectorIndex * sectorDegrees) - (sectorDegrees / 2);
+            const totalRotation = (360 * 6) + targetAngle; 
+            
+            canvas.style.transform = `rotate(${totalRotation}deg)`;
+            
+            setTimeout(() => {
+                popup.style.display = 'flex';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
